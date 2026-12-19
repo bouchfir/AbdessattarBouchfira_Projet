@@ -1,0 +1,47 @@
+@model IEnumerable<AbdessattarBouchfira_MVC.Entity.RendezVous>
+
+@{
+    ViewData["Title"] = "Rendez-vous";
+}
+
+<h1>Rendez-vous</h1>
+
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Nouveau rendez-vous</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date et heure</th>
+            <th>Patient</th>
+            <th>Médecin</th>
+            <th>Statut</th>
+            <th>Motif</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@item.Patient?.Nom @item.Patient?.Prenom</td>
+            <td>Dr @item.Medecin?.Nom @item.Medecin?.Prenom</td>
+            <td>@item.Statut</td>
+            <td>@item.Motif</td>
+            <td>
+                @if (item.Statut == "Planifié")
+                {
+                    <a asp-controller="Consultations" asp-action="Create" asp-route-rendezVousId="@item.Id">Consulter</a>
+                    <text>|</text>
+                }
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

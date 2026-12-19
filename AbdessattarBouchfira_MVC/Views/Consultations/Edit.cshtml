@@ -1,0 +1,52 @@
+@model AbdessattarBouchfira_MVC.Entity.Consultation
+
+@{
+    ViewData["Title"] = "Modifier la consultation";
+}
+
+<h1>Modifier la consultation</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <p>
+            <strong>Patient :</strong> @Model.Patient?.Nom @Model.Patient?.Prenom<br />
+            <strong>Médecin :</strong> Dr @Model.RendezVous?.Medecin?.Nom @Model.RendezVous?.Medecin?.Prenom<br />
+            <strong>Rendez-vous :</strong> @Model.RendezVous?.DateHeure.ToString("dd/MM/yyyy HH:mm")
+        </p>
+
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Date" class="control-label">Date et heure</label>
+                <input asp-for="Date" class="form-control" type="datetime-local" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Diagnostic" class="control-label"></label>
+                <textarea asp-for="Diagnostic" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Diagnostic" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Notes" class="control-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Retour à la liste</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

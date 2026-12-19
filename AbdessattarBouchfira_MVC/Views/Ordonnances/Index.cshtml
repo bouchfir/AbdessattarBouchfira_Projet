@@ -1,0 +1,38 @@
+@model IEnumerable<AbdessattarBouchfira_MVC.Entity.Ordonnance>
+
+@{
+    ViewData["Title"] = "Ordonnances";
+}
+
+<h1>Ordonnances</h1>
+
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Nouvelle ordonnance</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Patient</th>
+            <th>Médecin</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Date.ToString("dd/MM/yyyy")</td>
+            <td>@item.Consultation?.Patient?.Nom @item.Consultation?.Patient?.Prenom</td>
+            <td>Dr @item.Consultation?.RendezVous?.Medecin?.Nom</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Détails / médicaments</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

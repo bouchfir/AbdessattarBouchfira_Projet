@@ -1,0 +1,28 @@
+﻿@model AbdessattarBouchfira_MVC.Entity.RendezVous
+
+@{
+    ViewData["Title"] = "Détails du rendez-vous";
+}
+
+<h1>Détails du rendez-vous</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-2">Date et heure</dt>
+    <dd class="col-sm-10">@Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</dd>
+
+    <dt class="col-sm-2">Patient</dt>
+    <dd class="col-sm-10">@Model.Patient?.Nom @Model.Patient?.Prenom</dd>
+
+    <dt class="col-sm-2">Médecin</dt>
+    <dd class="col-sm-10">Dr @Model.Medecin?.Nom @Model.Medecin?.Prenom</dd>
+
+    <dt class="col-sm-2">Statut</dt>
+    <dd class="col-sm-10">@Model.Statut</dd>
+
+    <dt class="col-sm-2">Motif</dt>
+    <dd class="col-sm-10">@Model.Motif</dd>
+</dl>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Modifier</a> |
+    <a asp-action="Index">Retour à la liste</a>
+</div>

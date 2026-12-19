@@ -1,0 +1,76 @@
+@model AbdessattarBouchfira_MVC.ViewModels.OrdonnanceDetailsViewModel
+
+@{
+    ViewData["Title"] = "Ordonnance";
+    var o = Model.Ordonnance;
+}
+
+<h1>Ordonnance du @o.Date.ToString("dd/MM/yyyy")</h1>
+
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<p>
+    <strong>Patient :</strong> @o.Consultation?.Patient?.Nom @o.Consultation?.Patient?.Prenom<br />
+    <strong>Médecin :</strong> Dr @o.Consultation?.RendezVous?.Medecin?.Nom @o.Consultation?.RendezVous?.Medecin?.Prenom<br />
+    <strong>Diagnostic :</strong> @o.Consultation?.Diagnostic
+</p>
+
+<h4>Médicaments prescrits</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Médicament</th>
+            <th>Posologie</th>
+            <th>Durée (jours)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var l in Model.Lignes)
+{
+        <tr>
+            <td>@l.Medicament?.Nom @l.Medicament?.Dosage (@l.Medicament?.Forme)</td>
+            <td>@l.Posologie</td>
+            <td>@l.DureeJours</td>
+            <td>
+                <form asp-action="RemoveLigne" method="post" class="d-inline">
+                    <input type="hidden" name="ordonnanceId" value="@o.Id" />
+                    <input type="hidden" name="medicamentId" value="@l.MedicamentId" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                </form>
+            </td>
+        </tr>
+}
+@if (!Model.Lignes.Any())
+{
+        <tr><td colspan="4" class="text-muted">Aucun médicament pour le moment.</td></tr>
+}
+    </tbody>
+</table>
+
+<h4>Ajouter un médicament</h4>
+<form asp-action="AddLigne" method="post" class="row g-2 mb-4">
+    <input type="hidden" name="ordonnanceId" value="@o.Id" />
+    <div class="col-md-4">
+        <select name="medicamentId" class="form-select" asp-items="ViewBag.MedicamentId">
+            <option value="0">-- Médicament --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input name="posologie" class="form-control" placeholder="Ex : 1 comprimé 3 fois/jour" />
+    </div>
+    <div class="col-md-2">
+        <input name="dureeJours" type="number" min="1" class="form-control" placeholder="Jours" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </div>
+</form>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@o.Id">Modifier la date</a> |
+    <a asp-action="Index">Retour à la liste</a>
+</div>

@@ -1,0 +1,41 @@
+@model AbdessattarBouchfira_MVC.Entity.Ordonnance
+
+@{
+    ViewData["Title"] = "Nouvelle ordonnance";
+}
+
+<h1>Nouvelle ordonnance</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ConsultationId" class="control-label">Consultation</label>
+                <select asp-for="ConsultationId" class="form-select" asp-items="ViewBag.ConsultationId">
+                    <option value="">-- Choisir une consultation --</option>
+                </select>
+                <span asp-validation-for="ConsultationId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Date" class="control-label"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Créer et ajouter les médicaments" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Retour à la liste</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

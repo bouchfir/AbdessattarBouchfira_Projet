@@ -1,0 +1,25 @@
+@model AbdessattarBouchfira_MVC.Entity.Ordonnance
+
+@{
+    ViewData["Title"] = "Supprimer l'ordonnance";
+}
+
+<h1>Supprimer l'ordonnance</h1>
+
+<h3>Voulez-vous vraiment supprimer cette ordonnance (et ses médicaments) ?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Date</dt>
+        <dd class="col-sm-10">@Model.Date.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-2">Patient</dt>
+        <dd class="col-sm-10">@Model.Consultation?.Patient?.Nom @Model.Consultation?.Patient?.Prenom</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" /> |
+        <a asp-action="Index">Retour à la liste</a>
+    </form>
+</div>
