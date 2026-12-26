@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,33 +20,51 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Accueil</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Patients" asp-action="Index">Patients</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Medecins" asp-action="Index">Médecins</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Specialites" asp-action="Index">Spécialités</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Medicaments" asp-action="Index">Médicaments</a>
-                        </li>
-                        <li class="nav-item">
-                             <a class="nav-link text-dark" asp-area="" asp-controller="RendezVous" asp-action="Index">Rendez-vous</a>
-                        </li>
-                        <li class="nav-item">
-                             <a class="nav-link text-dark" asp-controller="Consultations" asp-action="Index">Consultations</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Ordonnances" asp-action="Index">Ordonnances</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Factures" asp-action="Index">Factures</a>
-                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Accueil</a>
+                            </li>
+                            @if (User.IsInRole("Admin") || User.IsInRole("Secretaire") || User.IsInRole("Medecin"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Patients" asp-action="Index">Patients</a></li>
+                            }
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Medecins" asp-action="Index">Médecins</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Specialites" asp-action="Index">Spécialités</a></li>
+                            }
+                            @if (User.IsInRole("Admin") || User.IsInRole("Secretaire"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Medicaments" asp-action="Index">Médicaments</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Factures" asp-action="Index">Factures</a></li>
+                            }
+                            @if (User.IsInRole("Admin") || User.IsInRole("Secretaire") || User.IsInRole("Medecin"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="RendezVous" asp-action="Index">Rendez-vous</a></li>
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Consultations" asp-action="Index">Consultations</a></li>
+                            }
+                            @if (User.IsInRole("Admin") || User.IsInRole("Medecin"))
+                            {
+                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Ordonnances" asp-action="Index">Ordonnances</a></li>
+                            }
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><span class="navbar-text me-3">Bonjour @User.Identity.Name</span></li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">Déconnexion</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Connexion</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Créer un compte</a></li>
+                        }
                     </ul>
                 </div>
             </div>

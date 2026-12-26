@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ using AbdessattarBouchfira_MVC.ViewModels;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize(Roles = "Admin,Medecin")]
 public class OrdonnancesController : Controller
 {
     private readonly ApplicationDbContext _context;

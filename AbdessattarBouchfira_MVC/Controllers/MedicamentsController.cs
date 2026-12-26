@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AbdessattarBouchfira_MVC.Data;
@@ -5,6 +6,7 @@ using AbdessattarBouchfira_MVC.Entity;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize]
 public class MedicamentsController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -15,12 +17,14 @@ public class MedicamentsController : Controller
     }
 
     // GET: Medicaments
+    [Authorize(Roles = "Admin,Secretaire")]
     public async Task<IActionResult> Index()
     {
         return View(await _context.Medicaments.OrderBy(m => m.Nom).ToListAsync());
     }
 
     // GET: Medicaments/Details/5
+    [Authorize(Roles = "Admin,Secretaire")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
@@ -32,12 +36,14 @@ public class MedicamentsController : Controller
     }
 
     // GET: Medicaments/Create
+    [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         return View();
     }
 
     // POST: Medicaments/Create
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Nom,Dosage,Forme")] Medicament medicament)
@@ -52,6 +58,7 @@ public class MedicamentsController : Controller
     }
 
     // GET: Medicaments/Edit/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -63,6 +70,7 @@ public class MedicamentsController : Controller
     }
 
     // POST: Medicaments/Edit/5
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("Id,Nom,Dosage,Forme")] Medicament medicament)
@@ -85,6 +93,7 @@ public class MedicamentsController : Controller
     }
 
     // GET: Medicaments/Delete/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
@@ -96,6 +105,7 @@ public class MedicamentsController : Controller
     }
 
     // POST: Medicaments/Delete/5
+    [Authorize(Roles = "Admin")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

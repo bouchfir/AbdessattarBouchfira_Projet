@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AbdessattarBouchfira_MVC.Data;
@@ -5,6 +6,7 @@ using AbdessattarBouchfira_MVC.Entity;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize]
 public class PatientsController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -15,6 +17,7 @@ public class PatientsController : Controller
     }
 
     // GET: Patients
+    [Authorize(Roles = "Admin,Secretaire,Medecin")]
     public async Task<IActionResult> Index()
     {
         return View(await _context.Patients
@@ -24,6 +27,7 @@ public class PatientsController : Controller
     }
 
     // GET: Patients/Details/5
+    [Authorize(Roles = "Admin,Secretaire,Medecin")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
@@ -35,12 +39,14 @@ public class PatientsController : Controller
     }
 
     // GET: Patients/Create
+    [Authorize(Roles = "Admin,Secretaire")]
     public IActionResult Create()
     {
         return View();
     }
 
     // POST: Patients/Create
+    [Authorize(Roles = "Admin,Secretaire")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Nom,Prenom,DateNaissance,CIN,Telephone,Email,Adresse")] Patient patient)
@@ -55,6 +61,7 @@ public class PatientsController : Controller
     }
 
     // GET: Patients/Edit/5
+    [Authorize(Roles = "Admin,Secretaire")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -66,6 +73,7 @@ public class PatientsController : Controller
     }
 
     // POST: Patients/Edit/5
+    [Authorize(Roles = "Admin,Secretaire")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("Id,Nom,Prenom,DateNaissance,CIN,Telephone,Email,Adresse")] Patient patient)
@@ -92,6 +100,7 @@ public class PatientsController : Controller
     }
 
     // GET: Patients/Delete/5
+    [Authorize(Roles = "Admin,Secretaire")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
@@ -103,6 +112,7 @@ public class PatientsController : Controller
     }
 
     // POST: Patients/Delete/5
+    [Authorize(Roles = "Admin,Secretaire")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

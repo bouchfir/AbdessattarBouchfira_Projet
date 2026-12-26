@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AbdessattarBouchfira_MVC.Data;
@@ -6,6 +7,7 @@ using AbdessattarBouchfira_MVC.Entity;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize]
 public class RendezVousController : Controller
 {
     private static readonly string[] Statuts = { "Planifié", "Terminé", "Annulé" };
@@ -40,6 +42,7 @@ public class RendezVousController : Controller
                 "Ce médecin a déjà un rendez-vous à cette date et heure.");
     }
 
+    [Authorize(Roles = "Admin,Secretaire,Medecin")]
     public async Task<IActionResult> Index()
     {
         var list = _context.RendezVous
@@ -49,6 +52,7 @@ public class RendezVousController : Controller
         return View(await list.ToListAsync());
     }
 
+    [Authorize(Roles = "Admin,Secretaire,Medecin")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
@@ -60,6 +64,7 @@ public class RendezVousController : Controller
         return View(rdv);
     }
 
+    [Authorize(Roles = "Admin,Secretaire")]
     public IActionResult Create()
     {
         var rdv = new RendezVous { DateHeure = DateTime.Today.AddDays(1).AddHours(9), Statut = "Planifié" };
@@ -67,6 +72,7 @@ public class RendezVousController : Controller
         return View(rdv);
     }
 
+    [Authorize(Roles = "Admin,Secretaire")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("DateHeure,Statut,Motif,PatientId,MedecinId")] RendezVous rdv)
@@ -82,6 +88,7 @@ public class RendezVousController : Controller
         return View(rdv);
     }
 
+    [Authorize(Roles = "Admin,Secretaire")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -91,6 +98,7 @@ public class RendezVousController : Controller
         return View(rdv);
     }
 
+    [Authorize(Roles = "Admin,Secretaire")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("Id,DateHeure,Statut,Motif,PatientId,MedecinId")] RendezVous rdv)
@@ -115,6 +123,7 @@ public class RendezVousController : Controller
         return View(rdv);
     }
 
+    [Authorize(Roles = "Admin,Secretaire")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
@@ -126,6 +135,7 @@ public class RendezVousController : Controller
         return View(rdv);
     }
 
+    [Authorize(Roles = "Admin,Secretaire")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

@@ -1,9 +1,11 @@
 ﻿using AbdessattarBouchfira_MVC.Entity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace AbdessattarBouchfira_MVC.Data;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<IdentityUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
@@ -17,18 +19,18 @@ public class ApplicationDbContext : DbContext
     public DbSet<OrdonnanceMedicament> OrdonnanceMedicaments => Set<OrdonnanceMedicament>();
     public DbSet<Facture> Factures => Set<Facture>();
 
-    protected override void OnModelCreating(ModelBuilder b)
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(b);
+        base.OnModelCreating(modelBuilder);
 
-        b.Entity<OrdonnanceMedicament>().HasKey(x => new { x.OrdonnanceId, x.MedicamentId });
+        modelBuilder.Entity<OrdonnanceMedicament>().HasKey(x => new { x.OrdonnanceId, x.MedicamentId });
 
-        b.Entity<RendezVous>()
+        modelBuilder.Entity<RendezVous>()
             .HasOne(r => r.Consultation).WithOne(c => c.RendezVous)
             .HasForeignKey<Consultation>(c => c.RendezVousId);
 
         // Évite les erreurs SQL Server de "multiple cascade paths"
-        foreach (var fk in b.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
+        foreach (var fk in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
             fk.DeleteBehavior = DeleteBehavior.Restrict;
     }
 }

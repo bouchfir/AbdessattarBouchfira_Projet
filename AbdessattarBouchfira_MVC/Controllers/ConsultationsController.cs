@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using AbdessattarBouchfira_MVC.Entity;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize]
 public class ConsultationsController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -44,12 +46,14 @@ public class ConsultationsController : Controller
     }
 
     // GET: Consultations
+    [Authorize(Roles = "Admin,Secretaire,Medecin")]
     public async Task<IActionResult> Index()
     {
         return View(await WithDetails().OrderByDescending(c => c.Date).ToListAsync());
     }
 
     // GET: Consultations/Details/5
+    [Authorize(Roles = "Admin,Secretaire,Medecin")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
@@ -61,6 +65,7 @@ public class ConsultationsController : Controller
     }
 
     // GET: Consultations/Create?rendezVousId=3
+    [Authorize(Roles = "Admin,Medecin")]
     public async Task<IActionResult> Create(int? rendezVousId)
     {
         await LoadRendezVousAsync(rendezVousId);
@@ -68,6 +73,7 @@ public class ConsultationsController : Controller
     }
 
     // POST: Consultations/Create
+    [Authorize(Roles = "Admin,Medecin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Date,Diagnostic,Notes,RendezVousId")] Consultation consultation)
@@ -96,6 +102,7 @@ public class ConsultationsController : Controller
     }
 
     // GET: Consultations/Edit/5
+    [Authorize(Roles = "Admin,Medecin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -107,6 +114,7 @@ public class ConsultationsController : Controller
     }
 
     // POST: Consultations/Edit/5
+    [Authorize(Roles = "Admin,Medecin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("Id,Date,Diagnostic,Notes")] Consultation consultation)
@@ -129,6 +137,7 @@ public class ConsultationsController : Controller
     }
 
     // GET: Consultations/Delete/5
+    [Authorize(Roles = "Admin,Medecin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
@@ -140,6 +149,7 @@ public class ConsultationsController : Controller
     }
 
     // POST: Consultations/Delete/5
+    [Authorize(Roles = "Admin,Medecin")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

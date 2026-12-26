@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using AbdessattarBouchfira_MVC.Data;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class MedecinsController : Controller
 {
     private readonly ApplicationDbContext _context;

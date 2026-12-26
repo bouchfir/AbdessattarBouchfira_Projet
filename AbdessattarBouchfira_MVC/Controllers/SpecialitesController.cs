@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AbdessattarBouchfira_MVC.Data;
@@ -5,6 +6,7 @@ using AbdessattarBouchfira_MVC.Entity;
 
 namespace AbdessattarBouchfira_MVC.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class SpecialitesController : Controller
 {
     private readonly ApplicationDbContext _context;
