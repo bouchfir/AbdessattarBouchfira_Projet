@@ -1,0 +1,37 @@
+@model AbdessattarBouchfira_MVC.Entity.Facture
+
+@{
+	ViewData["Title"] = "Supprimer la facture";
+}
+
+<h1>Supprimer la facture</h1>
+
+<h3>Voulez-vous vraiment supprimer cette facture ?</h3>
+<div>
+	<hr />
+	<dl class="row">
+		<dt class="col-sm-2">Date</dt>
+		<dd class="col-sm-10">@Model.Date.ToString("dd/MM/yyyy HH:mm")</dd>
+
+		<dt class="col-sm-2">Patient</dt>
+		<dd class="col-sm-10">@Model.Patient?.Nom @Model.Patient?.Prenom</dd>
+
+		<dt class="col-sm-2">Consultation</dt>
+		<dd class="col-sm-10">@Model.Consultation?.Date.ToString("dd/MM/yyyy HH:mm")</dd>
+
+		<dt class="col-sm-2">Montant</dt>
+		<dd class="col-sm-10">@Model.Montant.ToString("F2")</dd>
+
+		<dt class="col-sm-2">Mode de paiement</dt>
+		<dd class="col-sm-10">@Model.ModePaiement</dd>
+
+		<dt class="col-sm-2">Statut</dt>
+		<dd class="col-sm-10">@Model.Statut</dd>
+	</dl>
+
+	<form asp-action="Delete">
+		<input type="hidden" asp-for="Id" />
+		<input type="submit" value="Supprimer" class="btn btn-danger" /> |
+		<a asp-action="Index">Retour à la liste</a>
+	</form>
+</div>
