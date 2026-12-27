@@ -79,6 +79,7 @@ public class SpecialitesController : Controller
             existing.Libelle = specialite.Libelle;
 
             await _context.SaveChangesAsync();
+            TempData["Message"] = "La spécialité a été enregistrée avec succès.";
             return RedirectToAction(nameof(Index));
         }
         return View(specialite);

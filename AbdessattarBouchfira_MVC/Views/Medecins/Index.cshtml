@@ -6,6 +6,11 @@
 
 <h1>Médecins</h1>
 
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
 <p>
     <a asp-action="Create" class="btn btn-primary">Nouveau médecin</a>
 </p>

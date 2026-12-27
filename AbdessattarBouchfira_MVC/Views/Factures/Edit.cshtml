@@ -14,12 +14,12 @@
 		</p>
 
 		<form asp-action="Edit">
-			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div asp-validation-summary="All" class="text-danger"></div>
 			<input type="hidden" asp-for="Id" />
 
 			<div class="form-group mb-3">
 				<label asp-for="Date" class="control-label"></label>
-				<input asp-for="Date" class="form-control" type="datetime-local" />
+				<input asp-for="Date" class="form-control" type="datetime-local" value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")" />
 				<span asp-validation-for="Date" class="text-danger"></span>
 			</div>
 

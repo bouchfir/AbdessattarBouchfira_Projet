@@ -43,13 +43,20 @@ public class RendezVousController : Controller
     }
 
     [Authorize(Roles = "Admin,Secretaire,Medecin")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? statut)
     {
-        var list = _context.RendezVous
+        if (!Statuts.Contains(statut))
+            statut = null;
+
+        IQueryable<RendezVous> list = _context.RendezVous
             .Include(r => r.Patient)
-            .Include(r => r.Medecin)
-            .OrderBy(r => r.DateHeure);
-        return View(await list.ToListAsync());
+            .Include(r => r.Medecin);
+        if (statut != null)
+            list = list.Where(r => r.Statut == statut);
+
+        ViewBag.StatutSelectionne = statut;
+        ViewBag.Statuts = Statuts;
+        return View(await list.OrderBy(r => r.DateHeure).ToListAsync());
     }
 
     [Authorize(Roles = "Admin,Secretaire,Medecin")]
@@ -77,6 +84,9 @@ public class RendezVousController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("DateHeure,Statut,Motif,PatientId,MedecinId")] RendezVous rdv)
     {
+        if (rdv.DateHeure < DateTime.Now)
+            ModelState.AddModelError(nameof(RendezVous.DateHeure), "Un rendez-vous ne peut pas être fixé dans le passé.");
+
         await CheckConflictAsync(rdv);
         if (ModelState.IsValid)
         {
@@ -117,6 +127,7 @@ public class RendezVousController : Controller
             existing.PatientId = rdv.PatientId;
             existing.MedecinId = rdv.MedecinId;
             await _context.SaveChangesAsync();
+            TempData["Message"] = "Le rendez-vous a été enregistré avec succès.";
             return RedirectToAction(nameof(Index));
         }
         LoadLists(rdv);

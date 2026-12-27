@@ -6,12 +6,26 @@
 
 <h1>Patients</h1>
 
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
 @if (TempData["Erreur"] != null)
 {
     <div class="alert alert-danger">@TempData["Erreur"]</div>
 }
 
-<p><a asp-action="Create" class="btn btn-primary">Nouveau patient</a></p>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+    <a asp-action="Create" class="btn btn-primary">Nouveau patient</a>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="search" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom, prénom ou CIN" aria-label="Rechercher un patient" />
+        <button type="submit" class="btn btn-outline-primary">Rechercher</button>
+        @if (ViewBag.Recherche != null)
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Effacer</a>
+        }
+    </form>
+</div>
 <table class="table">
     <thead>
         <tr>
@@ -42,3 +56,20 @@
 }
     </tbody>
 </table>
+
+<nav aria-label="Pagination des patients">
+    <ul class="pagination">
+        <li class="page-item @((int)ViewBag.Page <= 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-recherche="@ViewBag.Recherche" asp-route-page="@((int)ViewBag.Page - 1)">Précédent</a>
+        </li>
+        @for (var numeroPage = 1; numeroPage <= (int)ViewBag.NombrePages; numeroPage++)
+        {
+            <li class="page-item @(numeroPage == (int)ViewBag.Page ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-recherche="@ViewBag.Recherche" asp-route-page="@numeroPage">@numeroPage</a>
+            </li>
+        }
+        <li class="page-item @((int)ViewBag.Page >= (int)ViewBag.NombrePages ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-recherche="@ViewBag.Recherche" asp-route-page="@((int)ViewBag.Page + 1)">Suivant</a>
+        </li>
+    </ul>
+</nav>

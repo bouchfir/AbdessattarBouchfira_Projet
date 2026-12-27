@@ -124,6 +124,12 @@ public class ConsultationsController : Controller
         var existing = await WithDetails().FirstOrDefaultAsync(c => c.Id == id);
         if (existing == null) return NotFound();
 
+        // Nettoie les erreurs de validation des propriétés de navigation qui ne sont pas éditées
+        ModelState.Remove(nameof(Consultation.Patient));
+        ModelState.Remove(nameof(Consultation.RendezVous));
+        ModelState.Remove(nameof(Consultation.PatientId));
+        ModelState.Remove(nameof(Consultation.RendezVousId));
+
         existing.Date = consultation.Date;
         existing.Diagnostic = consultation.Diagnostic;
         existing.Notes = consultation.Notes;
@@ -131,6 +137,7 @@ public class ConsultationsController : Controller
         if (ModelState.IsValid)
         {
             await _context.SaveChangesAsync();
+            TempData["Message"] = "La consultation a été enregistrée avec succès.";
             return RedirectToAction(nameof(Index));
         }
         return View(existing);

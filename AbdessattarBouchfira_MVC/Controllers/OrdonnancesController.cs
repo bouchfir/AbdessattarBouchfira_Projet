@@ -169,10 +169,15 @@ public class OrdonnancesController : Controller
         var existing = await WithDetails().FirstOrDefaultAsync(o => o.Id == id);
         if (existing == null) return NotFound();
 
+        // Nettoie les erreurs de validation des propriétés de navigation qui ne sont pas éditées
+        ModelState.Remove(nameof(Ordonnance.Consultation));
+        ModelState.Remove(nameof(Ordonnance.ConsultationId));
+
         existing.Date = ordonnance.Date;
         if (ModelState.IsValid)
         {
             await _context.SaveChangesAsync();
+            TempData["Message"] = "L'ordonnance a été enregistrée avec succès.";
             return RedirectToAction(nameof(Details), new { id });
         }
         return View(existing);

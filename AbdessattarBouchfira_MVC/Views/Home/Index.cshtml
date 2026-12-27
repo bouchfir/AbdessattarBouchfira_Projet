@@ -1,8 +1,52 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model AbdessattarBouchfira_MVC.Services.StatistiquesCabinet?
+
+@{
+    ViewData["Title"] = "Tableau de bord";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <div class="text-center py-5">
+        <h1 class="display-5">Bienvenue au cabinet médical</h1>
+        <p class="lead">Connectez-vous pour accéder au tableau de bord et à la gestion du cabinet.</p>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Se connecter</a>
+    </div>
+}
+else if (Model != null)
+{
+    <h1 class="mb-4">Tableau de bord</h1>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3"><div class="card h-100"><div class="card-body"><h2 class="h6 text-muted">Patients</h2><p class="fs-3 mb-0">@Model.NombrePatients</p></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card h-100"><div class="card-body"><h2 class="h6 text-muted">Médecins</h2><p class="fs-3 mb-0">@Model.NombreMedecins</p></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card h-100"><div class="card-body"><h2 class="h6 text-muted">Rendez-vous aujourd'hui</h2><p class="fs-3 mb-0">@Model.RendezVousDuJour</p></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card h-100"><div class="card-body"><h2 class="h6 text-muted">Consultations ce mois</h2><p class="fs-3 mb-0">@Model.ConsultationsDuMois</p></div></div></div>
+        <div class="col-sm-6 col-xl-6"><div class="card h-100 border-warning"><div class="card-body"><h2 class="h6 text-warning">Factures impayées</h2><p class="fs-4 mb-0">@Model.FacturesImpayeesNombre facture(s) · @Model.FacturesImpayeesTotal.ToString("N2") DH</p></div></div></div>
+        <div class="col-sm-6 col-xl-6"><div class="card h-100 border-success"><div class="card-body"><h2 class="h6 text-success">Revenus du mois</h2><p class="fs-4 mb-0">@Model.RevenusDuMois.ToString("N2") DH</p></div></div></div>
+    </div>
+
+    <h2 class="h4">Les 5 prochains rendez-vous planifiés</h2>
+    @if (Model.ProchainsRendezVous.Count == 0)
+    {
+        <p class="text-muted">Aucun rendez-vous planifié à venir.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead><tr><th>Date et heure</th><th>Patient</th><th>Médecin</th><th>Motif</th></tr></thead>
+                <tbody>
+                @foreach (var rendezVous in Model.ProchainsRendezVous)
+                {
+                    <tr>
+                        <td>@rendezVous.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@rendezVous.Patient?.Nom @rendezVous.Patient?.Prenom</td>
+                        <td>Dr @rendezVous.Medecin?.Nom @rendezVous.Medecin?.Prenom</td>
+                        <td>@rendezVous.Motif</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+}

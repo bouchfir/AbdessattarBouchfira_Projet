@@ -16,14 +16,52 @@ public class PatientsController : Controller
         _context = context;
     }
 
+    private async Task VerifierUniciteAsync(Patient patient, int? idExclu = null)
+    {
+        if (!string.IsNullOrWhiteSpace(patient.CIN) && await _context.Patients.AnyAsync(p =>
+                p.CIN == patient.CIN && (!idExclu.HasValue || p.Id != idExclu.Value)))
+        {
+            ModelState.AddModelError(nameof(Patient.CIN), "Un patient avec ce CIN existe déjà.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(patient.Email) && await _context.Patients.AnyAsync(p =>
+                p.Email == patient.Email && (!idExclu.HasValue || p.Id != idExclu.Value)))
+        {
+            ModelState.AddModelError(nameof(Patient.Email), "Un patient avec cette adresse courriel existe déjà.");
+        }
+    }
+
     // GET: Patients
     [Authorize(Roles = "Admin,Secretaire,Medecin")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? recherche, int page = 1)
     {
-        return View(await _context.Patients
+        const int taillePage = 10;
+        var patients = _context.Patients.AsQueryable();
+
+        recherche = recherche?.Trim();
+        if (!string.IsNullOrWhiteSpace(recherche))
+        {
+            patients = patients.Where(p =>
+                p.Nom.Contains(recherche) ||
+                p.Prenom.Contains(recherche) ||
+                (p.CIN != null && p.CIN.Contains(recherche)));
+        }
+
+        var nombreTotal = await patients.CountAsync();
+        var nombrePages = Math.Max(1, (int)Math.Ceiling(nombreTotal / (double)taillePage));
+        page = Math.Clamp(page, 1, nombrePages);
+        ViewBag.Recherche = recherche;
+        ViewBag.Page = page;
+        ViewBag.NombrePages = nombrePages;
+
+        var resultat = await patients
             .OrderBy(p => p.Nom)
             .ThenBy(p => p.Prenom)
-            .ToListAsync());
+            .Skip((page - 1) * taillePage)
+            .Take(taillePage)
+            .ToListAsync();
+
+        return View(resultat);
     }
 
     // GET: Patients/Details/5
@@ -51,6 +89,7 @@ public class PatientsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Nom,Prenom,DateNaissance,CIN,Telephone,Email,Adresse")] Patient patient)
     {
+        await VerifierUniciteAsync(patient);
         if (ModelState.IsValid)
         {
             _context.Add(patient);
@@ -80,6 +119,7 @@ public class PatientsController : Controller
     {
         if (id != patient.Id) return NotFound();
 
+        await VerifierUniciteAsync(patient, id);
         if (ModelState.IsValid)
         {
             var existing = await _context.Patients.FindAsync(id);
@@ -94,6 +134,7 @@ public class PatientsController : Controller
             existing.Adresse = patient.Adresse;
 
             await _context.SaveChangesAsync();
+            TempData["Message"] = "Le patient a été enregistré avec succès.";
             return RedirectToAction(nameof(Index));
         }
         return View(patient);

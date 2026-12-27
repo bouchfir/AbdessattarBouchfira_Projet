@@ -95,6 +95,7 @@ public class MedecinsController : Controller
                 existing.Telephone = medecin.Telephone;
                 existing.SpecialiteId = medecin.SpecialiteId;
                 await _context.SaveChangesAsync();
+                TempData["Message"] = "Le médecin a été enregistré avec succès.";
             }
             catch (DbUpdateConcurrencyException)
             {

@@ -7,6 +7,10 @@ namespace AbdessattarBouchfira_MVC.Entity;
 public class Specialite
 {
     public int Id { get; set; }
-    [Required, StringLength(100)] public string Libelle { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Le nom de la spécialité est obligatoire.")]
+    [StringLength(100, ErrorMessage = "Le nom de la spécialité ne peut pas dépasser 100 caractères.")]
+    [Display(Name = "Spécialité")]
+    public string Libelle { get; set; } = string.Empty;
     public ICollection<Medecin> Medecins { get; set; } = new List<Medecin>();
 }

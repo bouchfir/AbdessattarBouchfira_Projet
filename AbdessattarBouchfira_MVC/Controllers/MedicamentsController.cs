@@ -87,6 +87,7 @@ public class MedicamentsController : Controller
             existing.Forme = medicament.Forme;
 
             await _context.SaveChangesAsync();
+            TempData["Message"] = "Le médicament a été enregistré avec succès.";
             return RedirectToAction(nameof(Index));
         }
         return View(medicament);

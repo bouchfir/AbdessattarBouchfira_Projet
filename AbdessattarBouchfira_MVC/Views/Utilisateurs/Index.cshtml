@@ -1,0 +1,37 @@
+@model IEnumerable<AbdessattarBouchfira_MVC.ViewModels.UtilisateurListItemViewModel>
+
+@{
+	ViewData["Title"] = "Gestion des utilisateurs";
+}
+
+<h1>Gestion des utilisateurs</h1>
+
+@if (TempData["Erreur"] != null)
+{
+	<div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<table class="table table-striped table-hover">
+	<thead>
+		<tr>
+			<th>Adresse courriel</th>
+			<th>Rôle</th>
+			<th>Fiche médecin liée</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+@foreach (var utilisateur in Model)
+{
+		<tr>
+			<td>@utilisateur.Email</td>
+			<td>@utilisateur.Role</td>
+			<td>@(utilisateur.MedecinNom ?? "—")</td>
+			<td class="text-nowrap">
+				<a asp-action="Edit" asp-route-id="@utilisateur.Id" class="btn btn-sm btn-primary">Modifier</a>
+				<a asp-action="Delete" asp-route-id="@utilisateur.Id" class="btn btn-sm btn-danger">Supprimer</a>
+			</td>
+		</tr>
+}
+	</tbody>
+</table>

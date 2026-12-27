@@ -34,10 +34,13 @@ namespace AbdessattarBouchfira_MVC.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Diagnostic")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
 
                     b.Property<string>("Notes")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
 
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
@@ -187,7 +190,9 @@ namespace AbdessattarBouchfira_MVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Posologie")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.HasKey("OrdonnanceId", "MedicamentId");
 
@@ -205,11 +210,13 @@ namespace AbdessattarBouchfira_MVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Adresse")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.Property<string>("CIN")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
 
                     b.Property<DateTime>("DateNaissance")
                         .HasColumnType("datetime2");
@@ -250,7 +257,8 @@ namespace AbdessattarBouchfira_MVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Motif")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.Property<int>("PatientId")
                         .HasColumnType("int");

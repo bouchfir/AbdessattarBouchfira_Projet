@@ -6,12 +6,29 @@
 
 <h1>Rendez-vous</h1>
 
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
 @if (TempData["Erreur"] != null)
 {
     <div class="alert alert-danger">@TempData["Erreur"]</div>
 }
 
-<p><a asp-action="Create" class="btn btn-primary">Nouveau rendez-vous</a></p>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+    <a asp-action="Create" class="btn btn-primary">Nouveau rendez-vous</a>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <label for="statut" class="visually-hidden">Filtrer par statut</label>
+        <select id="statut" name="statut" class="form-select">
+            <option value="">Tous les statuts</option>
+            @foreach (var statut in (string[])ViewBag.Statuts)
+            {
+                <option value="@statut" selected="@(statut == ViewBag.StatutSelectionne)">@statut</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-outline-primary">Filtrer</button>
+    </form>
+</div>
 <table class="table">
     <thead>
         <tr>
